@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light;
+  --rk-background: #fff;
+  --rk-text: #202823;
+  --rk-muted: #647069;
+  --rk-border: #dce3dd;
+  --rk-surface: #f3f6f3;
+  --rk-accent: #14644e;
+  --rk-on-accent: #fff;
+  --rk-soft: #eaf5ee;
+  --rk-success: #14644e;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --rk-background: #1b211e;
+  --rk-text: #e9eee9;
+  --rk-muted: #a4b0a7;
+  --rk-border: #3a483e;
+  --rk-surface: #252d28;
+  --rk-accent: #82d6ad;
+  --rk-on-accent: #10251a;
+  --rk-soft: #203c2e;
+  --rk-success: #82d6ad;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--rk-background);
+  color: var(--rk-text);
+}
+
+a { color: inherit; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--rk-accent); outline-offset: 3px; }
+
+.site-header, .site-footer {
+  padding: 18px max(20px, calc((100% - 1040px) / 2));
+}
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--rk-border);
+}
+.brand { font-weight: 700; text-decoration: none; }
+.container { width: min(1040px, calc(100% - 40px)); margin: 0 auto; flex: 1; }
+.intro { padding: clamp(48px, 12vw, 140px) 0; max-width: 640px; }
+.intro h1 { font-size: clamp(32px, 5vw, 62px); line-height: 1.1; letter-spacing: -.05em; margin: 0; }
+.intro p { color: var(--rk-muted); margin: 18px 0 24px; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 16px; border: 1px solid var(--rk-accent); border-radius: 6px;
+  background: var(--rk-accent); color: var(--rk-on-accent);
+  font-weight: 600; text-decoration: none;
+}
+.button-outline { background: transparent; color: var(--rk-text); border-color: var(--rk-border); }
+.button:hover { filter: brightness(.9); }
+.site-footer { border-top: 1px solid var(--rk-border); color: var(--rk-muted); font-size: 13px; }
