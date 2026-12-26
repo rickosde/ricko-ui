@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workspace example — Ricko UI</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="workspace-header">
+    <a class="wordmark" href="../index.html#workspace-example"><span class="mark">R</span> Workspace</a>
+    <div class="header-actions">
+      <a class="rk-button rk-button-outline back-link" href="../index.html#workspace-example">Back to docs</a>
+      <button class="rk-button rk-button-outline" type="button" id="theme-toggle">Dark mode</button>
+    </div>
+  </header>
+  <main class="workspace-main">
+    <div class="heading-row">
+      <div><p class="eyebrow">YOUR WORKSPACE</p><h1>Projects</h1><p class="muted">Manage projects, progress and preferences in one place.</p></div>
+      <button class="rk-button" id="new-project" type="button">+ New project</button>
+    </div>
+    <div class="rk-alert" id="banner" role="status"><span aria-hidden="true">✓</span><div><strong>Workspace is up to date</strong><p id="banner-message">All changes are stored locally in this demo.</p></div></div>
+    <div class="stats">
+      <article class="rk-card stat"><p>Total projects</p><strong id="stat-total">3</strong></article>
+      <article class="rk-card stat"><p>Completed</p><strong id="stat-completed">1</strong></article>
+      <article class="rk-card stat"><div class="rk-progress"><div><label for="overall-progress">Overall progress</label><span id="progress-value">33%</span></div><progress id="overall-progress" value="33" max="100">33%</progress></div></article>
+    </div>
+    <div class="workspace-grid">
+      <section class="project-panel rk-card">
+        <div class="panel-top"><div><h2>Project list</h2><p class="muted">Add, filter and update your projects.</p></div>
+          <div class="rk-dropdown"><button id="options" type="button" aria-expanded="false" aria-controls="options-panel">Actions <span aria-hidden="true">⌄</span></button><div class="rk-dropdown-panel" id="options-panel" hidden><button type="button" data-action="complete">Complete visible</button><button type="button" data-action="reset">Reset demo</button></div></div>
+        </div>
+        <div class="rk-tabs">
+          <div role="tablist" aria-label="Project status">
+            <button type="button" role="tab" id="tab-all" aria-controls="project-results" aria-selected="true">All</button>
+            <button type="button" role="tab" id="tab-active" aria-controls="project-results" aria-selected="false" tabindex="-1">Active</button>
+            <button type="button" role="tab" id="tab-completed" aria-controls="project-results" aria-selected="false" tabindex="-1">Completed</button>
+          </div>
+        </div>
+        <div id="project-results" role="tabpanel" aria-labelledby="tab-all" tabindex="0">
+          <div class="filter-row">
+            <div class="rk-field"><label for="query">Search projects</label><input id="query" type="search" placeholder="Search by name..."></div>
+            <div class="rk-select"><label for="priority">Priority</label><select id="priority"><option value="all">All priorities</option><option>High</option><option>Normal</option><option>Low</option></select></div>
+          </div>
+          <div class="rk-table-wrap" tabindex="0" aria-label="Project table">
+            <table class="rk-table"><thead><tr><th scope="col">Done</th><th scope="col">Project</th><th scope="col">Priority</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead><tbody id="projects"></tbody></table>
+          </div>
+          <p id="results-count" class="muted count" aria-live="polite"></p>
+        </div>
+      </section>
+      <aside class="workspace-aside">
+        <section class="rk-card preferences">
+          <h2>Preferences</h2><p class="muted">Personalize this workspace.</p>
+          <label class="rk-switch"><input id="notifications" type="checkbox" role="switch" checked><span class="rk-switch-track" aria-hidden="true"></span><span>Show notifications</span></label>
+          <fieldset class="rk-checks"><legend>Display options</legend><label><input id="compact" type="checkbox"> Compact table</label></fieldset>
+        </section>
+        <section class="rk-card guide">
+          <h2>Quick help</h2>
+          <div class="rk-accordion"><details open><summary>How do I add a project?</summary><p>Choose New project, enter a name and a priority, then save.</p></details><details><summary>Where is my data stored?</summary><p>Projects and preferences are stored in this browser using localStorage.</p></details></div>
+        </section>
+      </aside>
+    </div>
+    <footer>Ricko UI example · Data is stored locally, not sent anywhere.</footer>
+  </main>
+  <dialog class="rk-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <form id="project-form">
+      <h3 id="dialog-title">New project</h3><p>Create a project and choose its priority.</p>
+      <div class="rk-field"><label for="project-name">Project name</label><input id="project-name" maxlength="70" required placeholder="e.g. Documentation update" autofocus></div>
+      <div class="rk-select"><label for="project-priority">Priority</label><select id="project-priority"><option>Normal</option><option>High</option><option>Low</option></select></div>
+      <div class="rk-dialog-actions"><button type="button" data-close="project-dialog">Cancel</button><button type="submit">Create project</button></div>
+    </form>
+  </dialog>
+  <dialog class="rk-dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+    <form id="confirm-form"><h3 id="confirm-title">Remove project?</h3><p id="confirm-message">This project will be removed from the demo.</p><div class="rk-dialog-actions"><button type="button" data-close="confirm-dialog" autofocus>Cancel</button><button type="submit" id="confirm-button">Remove</button></div></form>
+  </dialog>
+  <div class="rk-toast-region toast-fixed" role="status" aria-live="polite"><div class="rk-toast" hidden><span id="toast-text"></span><button type="button" aria-label="Dismiss notification">×</button></div></div>
+</body>
+</html>
