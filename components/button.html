@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button — Ricko UI</title>
+<style>
+/* Optional theme tokens: adapt these to your project. */
+:root {
+  color-scheme: light;
+  --rk-background: #fff;
+  --rk-text: #202823;
+  --rk-muted: #647069;
+  --rk-border: #dce3dd;
+  --rk-surface: #f3f6f3;
+  --rk-accent: #14644e;
+  --rk-on-accent: #fff;
+  --rk-soft: #eaf5ee;
+  --rk-success: #14644e;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --rk-background: #1b211e;
+  --rk-text: #e9eee9;
+  --rk-muted: #a4b0a7;
+  --rk-border: #3a483e;
+  --rk-surface: #252d28;
+  --rk-accent: #82d6ad;
+  --rk-on-accent: #10251a;
+  --rk-soft: #203c2e;
+  --rk-success: #82d6ad;
+}
+
+.rk-button-row { display:flex; flex-wrap:wrap; gap:8px; }
+.rk-button {
+  font: 600 14px/1.4 system-ui, sans-serif;
+  padding: 10px 17px;
+  background: var(--rk-accent);
+  color: var(--rk-on-accent);
+  border: 1px solid var(--rk-accent);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.rk-button:hover:not(:disabled) { filter: brightness(.9); }
+.rk-button-outline { background: transparent; color: var(--rk-text); border-color: var(--rk-border); }
+.rk-button:disabled { opacity:.45; cursor:not-allowed; }
+.rk-button:focus-visible { outline:2px solid var(--rk-accent); outline-offset:3px; }
+</style>
+<style>body { margin: 0; min-height: 100vh; display:grid; place-items:center; padding:24px; box-sizing:border-box; font: 15px/1.5 system-ui,sans-serif; background:var(--rk-background); color:var(--rk-text); }</style>
+</head>
+<body>
+<div class="rk-button-row">
+  <button class="rk-button" type="button">Continue</button>
+  <button class="rk-button rk-button-outline" type="button">Cancel</button>
+  <button class="rk-button" type="button" disabled>Disabled</button>
+</div>
+
+
+</body>
+</html>

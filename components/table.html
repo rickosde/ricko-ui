@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table — Ricko UI</title>
+<style>
+/* Optional theme tokens: adapt these to your project. */
+:root {
+  color-scheme: light;
+  --rk-background: #fff;
+  --rk-text: #202823;
+  --rk-muted: #647069;
+  --rk-border: #dce3dd;
+  --rk-surface: #f3f6f3;
+  --rk-accent: #14644e;
+  --rk-on-accent: #fff;
+  --rk-soft: #eaf5ee;
+  --rk-success: #14644e;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --rk-background: #1b211e;
+  --rk-text: #e9eee9;
+  --rk-muted: #a4b0a7;
+  --rk-border: #3a483e;
+  --rk-surface: #252d28;
+  --rk-accent: #82d6ad;
+  --rk-on-accent: #10251a;
+  --rk-soft: #203c2e;
+  --rk-success: #82d6ad;
+}
+
+.rk-table-wrap { width:min(470px,100%); overflow:auto; border:1px solid var(--rk-border); background:var(--rk-background); border-radius:8px; }
+.rk-table { border-collapse:collapse; width:100%; text-align:left; color:var(--rk-text); font:13px/1.5 system-ui,sans-serif; }
+.rk-table th,.rk-table td { padding:12px; white-space:nowrap; border-bottom:1px solid var(--rk-border); }
+.rk-table th { background:var(--rk-surface); color:var(--rk-muted); font-weight:600; }
+.rk-table tr:last-child td { border-bottom:0; }
+.rk-table-wrap:focus-visible { outline:2px solid var(--rk-accent); outline-offset:3px; }
+</style>
+<style>body { margin: 0; min-height: 100vh; display:grid; place-items:center; padding:24px; box-sizing:border-box; font: 15px/1.5 system-ui,sans-serif; background:var(--rk-background); color:var(--rk-text); }</style>
+</head>
+<body>
+<div class="rk-table-wrap" tabindex="0" aria-label="Project table">
+  <table class="rk-table">
+    <thead><tr><th scope="col">Project</th><th scope="col">Status</th><th scope="col">Updated</th></tr></thead>
+    <tbody>
+      <tr><td>Ricko UI</td><td>Active</td><td>Today</td></tr>
+      <tr><td>Documentation</td><td>Review</td><td>Yesterday</td></tr>
+      <tr><td>Website</td><td>Draft</td><td>Dec 21</td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+</body>
+</html>

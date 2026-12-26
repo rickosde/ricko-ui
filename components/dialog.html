@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialog — Ricko UI</title>
+<style>
+/* Optional theme tokens: adapt these to your project. */
+:root {
+  color-scheme: light;
+  --rk-background: #fff;
+  --rk-text: #202823;
+  --rk-muted: #647069;
+  --rk-border: #dce3dd;
+  --rk-surface: #f3f6f3;
+  --rk-accent: #14644e;
+  --rk-on-accent: #fff;
+  --rk-soft: #eaf5ee;
+  --rk-success: #14644e;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --rk-background: #1b211e;
+  --rk-text: #e9eee9;
+  --rk-muted: #a4b0a7;
+  --rk-border: #3a483e;
+  --rk-surface: #252d28;
+  --rk-accent: #82d6ad;
+  --rk-on-accent: #10251a;
+  --rk-soft: #203c2e;
+  --rk-success: #82d6ad;
+}
+
+.rk-dialog-open,.rk-dialog-actions button { padding:9px 14px; border:1px solid var(--rk-border); border-radius:6px; font:600 14px system-ui,sans-serif; cursor:pointer; background:var(--rk-background); color:var(--rk-text); }
+.rk-dialog-open,.rk-dialog-actions button:last-child { background:var(--rk-accent); color:var(--rk-on-accent); border-color:var(--rk-accent); }
+.rk-dialog { width:min(340px,calc(100% - 44px)); box-sizing:border-box; border:1px solid var(--rk-border); border-radius:10px; background:var(--rk-background); color:var(--rk-text); padding:21px; font:14px/1.5 system-ui,sans-serif; }
+.rk-dialog::backdrop { background:#101f1870; }
+.rk-dialog h3 { margin:0; font-size:18px; }
+.rk-dialog p { margin:8px 0 20px; color:var(--rk-muted); }
+.rk-dialog-actions { display:flex; justify-content:flex-end; gap:8px; }
+.rk-dialog button:focus-visible,.rk-dialog-open:focus-visible { outline:2px solid var(--rk-accent); outline-offset:3px; }
+</style>
+<style>body { margin: 0; min-height: 100vh; display:grid; place-items:center; padding:24px; box-sizing:border-box; font: 15px/1.5 system-ui,sans-serif; background:var(--rk-background); color:var(--rk-text); }</style>
+</head>
+<body>
+<button class="rk-dialog-open" type="button">Open dialog</button>
+<dialog class="rk-dialog" aria-labelledby="rk-dialog-title">
+  <form method="dialog">
+    <h3 id="rk-dialog-title">Publish changes?</h3>
+    <p>Your changes will be available to everyone with access.</p>
+    <div class="rk-dialog-actions">
+      <button value="cancel" autofocus>Cancel</button>
+      <button value="confirm">Publish</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const dialog = document.querySelector('.rk-dialog');
+document.querySelector('.rk-dialog-open').addEventListener('click', () => dialog.showModal());
+</script>
+</body>
+</html>

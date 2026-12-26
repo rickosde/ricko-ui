@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badge — Ricko UI</title>
+<style>
+/* Optional theme tokens: adapt these to your project. */
+:root {
+  color-scheme: light;
+  --rk-background: #fff;
+  --rk-text: #202823;
+  --rk-muted: #647069;
+  --rk-border: #dce3dd;
+  --rk-surface: #f3f6f3;
+  --rk-accent: #14644e;
+  --rk-on-accent: #fff;
+  --rk-soft: #eaf5ee;
+  --rk-success: #14644e;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --rk-background: #1b211e;
+  --rk-text: #e9eee9;
+  --rk-muted: #a4b0a7;
+  --rk-border: #3a483e;
+  --rk-surface: #252d28;
+  --rk-accent: #82d6ad;
+  --rk-on-accent: #10251a;
+  --rk-soft: #203c2e;
+  --rk-success: #82d6ad;
+}
+
+.rk-badges { display:flex; flex-wrap:wrap; gap:8px; }
+.rk-badge { display:inline-flex; padding:3px 9px; border-radius:20px; color:var(--rk-text); background:var(--rk-surface); border:1px solid var(--rk-border); font:600 12px/1.5 system-ui,sans-serif; }
+.rk-badge-success { background:var(--rk-soft); color:var(--rk-success); border-color:transparent; }
+.rk-badge-warning { color:#855000; background:#fff2cf; border-color:#eedca4; }
+</style>
+<style>body { margin: 0; min-height: 100vh; display:grid; place-items:center; padding:24px; box-sizing:border-box; font: 15px/1.5 system-ui,sans-serif; background:var(--rk-background); color:var(--rk-text); }</style>
+</head>
+<body>
+<div class="rk-badges">
+  <span class="rk-badge rk-badge-success">Active</span>
+  <span class="rk-badge rk-badge-warning">Pending</span>
+  <span class="rk-badge">Draft</span>
+</div>
+
+
+</body>
+</html>

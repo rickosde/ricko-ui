@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Input — Ricko UI</title>
+<style>
+/* Optional theme tokens: adapt these to your project. */
+:root {
+  color-scheme: light;
+  --rk-background: #fff;
+  --rk-text: #202823;
+  --rk-muted: #647069;
+  --rk-border: #dce3dd;
+  --rk-surface: #f3f6f3;
+  --rk-accent: #14644e;
+  --rk-on-accent: #fff;
+  --rk-soft: #eaf5ee;
+  --rk-success: #14644e;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --rk-background: #1b211e;
+  --rk-text: #e9eee9;
+  --rk-muted: #a4b0a7;
+  --rk-border: #3a483e;
+  --rk-surface: #252d28;
+  --rk-accent: #82d6ad;
+  --rk-on-accent: #10251a;
+  --rk-soft: #203c2e;
+  --rk-success: #82d6ad;
+}
+
+.rk-field { width:min(320px,100%); display:grid; gap:6px; color:var(--rk-text); font:14px/1.5 system-ui,sans-serif; }
+.rk-field label { font-weight:600; }
+.rk-field input { box-sizing:border-box; width:100%; padding:11px 12px; font:inherit; border:1px solid var(--rk-border); border-radius:6px; background:var(--rk-background); color:var(--rk-text); }
+.rk-field input:focus { outline:2px solid var(--rk-accent); outline-offset:1px; }
+.rk-field small { color:var(--rk-muted); }
+</style>
+<style>body { margin: 0; min-height: 100vh; display:grid; place-items:center; padding:24px; box-sizing:border-box; font: 15px/1.5 system-ui,sans-serif; background:var(--rk-background); color:var(--rk-text); }</style>
+</head>
+<body>
+<div class="rk-field">
+  <label for="rk-email">Email address</label>
+  <input id="rk-email" type="email" placeholder="you@example.com" aria-describedby="rk-email-help">
+  <small id="rk-email-help">Use your work email address.</small>
+</div>
+
+
+</body>
+</html>

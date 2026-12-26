@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toast — Ricko UI</title>
+<style>
+/* Optional theme tokens: adapt these to your project. */
+:root {
+  color-scheme: light;
+  --rk-background: #fff;
+  --rk-text: #202823;
+  --rk-muted: #647069;
+  --rk-border: #dce3dd;
+  --rk-surface: #f3f6f3;
+  --rk-accent: #14644e;
+  --rk-on-accent: #fff;
+  --rk-soft: #eaf5ee;
+  --rk-success: #14644e;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --rk-background: #1b211e;
+  --rk-text: #e9eee9;
+  --rk-muted: #a4b0a7;
+  --rk-border: #3a483e;
+  --rk-surface: #252d28;
+  --rk-accent: #82d6ad;
+  --rk-on-accent: #10251a;
+  --rk-soft: #203c2e;
+  --rk-success: #82d6ad;
+}
+
+.rk-toast-demo { font:14px/1.5 system-ui,sans-serif; color:var(--rk-text); text-align:center; }
+.rk-toast-trigger { padding:10px 15px; border-radius:6px; border:0; background:var(--rk-accent); color:var(--rk-on-accent); font:inherit; cursor:pointer; }
+.rk-toast-region { min-height:65px; margin-top:15px; }
+.rk-toast { display:flex; align-items:center; gap:14px; justify-content:space-between; padding:12px 14px; background:var(--rk-background); border:1px solid var(--rk-border); border-radius:8px; box-shadow:0 6px 20px #0001; }
+.rk-toast[hidden] { display:none; }
+.rk-toast button { font:inherit; color:var(--rk-muted); border:0; background:transparent; cursor:pointer; font-size:19px; }
+.rk-toast-demo button:focus-visible { outline:2px solid var(--rk-accent); outline-offset:3px; }
+</style>
+<style>body { margin: 0; min-height: 100vh; display:grid; place-items:center; padding:24px; box-sizing:border-box; font: 15px/1.5 system-ui,sans-serif; background:var(--rk-background); color:var(--rk-text); }</style>
+</head>
+<body>
+<div class="rk-toast-demo">
+  <button class="rk-toast-trigger" type="button">Show notification</button>
+  <div class="rk-toast-region" role="status" aria-live="polite">
+    <div class="rk-toast" hidden>
+      <span>✓ &nbsp;Changes saved successfully.</span>
+      <button type="button" aria-label="Dismiss notification">×</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.rk-toast-demo').forEach(root => {
+  const toast = root.querySelector('.rk-toast');
+  let timer;
+  function dismiss() {
+    clearTimeout(timer);
+    toast.hidden = true;
+  }
+  root.querySelector('.rk-toast-trigger').addEventListener('click', () => {
+    clearTimeout(timer);
+    toast.hidden = false;
+    timer = setTimeout(dismiss, 5000);
+  });
+  toast.querySelector('button').addEventListener('click', dismiss);
+});
+</script>
+</body>
+</html>

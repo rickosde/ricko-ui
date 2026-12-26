@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accordion — Ricko UI</title>
+<style>
+/* Optional theme tokens: adapt these to your project. */
+:root {
+  color-scheme: light;
+  --rk-background: #fff;
+  --rk-text: #202823;
+  --rk-muted: #647069;
+  --rk-border: #dce3dd;
+  --rk-surface: #f3f6f3;
+  --rk-accent: #14644e;
+  --rk-on-accent: #fff;
+  --rk-soft: #eaf5ee;
+  --rk-success: #14644e;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --rk-background: #1b211e;
+  --rk-text: #e9eee9;
+  --rk-muted: #a4b0a7;
+  --rk-border: #3a483e;
+  --rk-surface: #252d28;
+  --rk-accent: #82d6ad;
+  --rk-on-accent: #10251a;
+  --rk-soft: #203c2e;
+  --rk-success: #82d6ad;
+}
+
+.rk-accordion { width:min(400px,100%); font:14px/1.6 system-ui,sans-serif; color:var(--rk-text); }
+.rk-accordion details { border-bottom:1px solid var(--rk-border); background:var(--rk-background); }
+.rk-accordion summary { padding:13px 10px; font-weight:600; cursor:pointer; }
+.rk-accordion summary:focus-visible { outline:2px solid var(--rk-accent); outline-offset:2px; }
+.rk-accordion p { margin:0; padding:0 10px 13px; color:var(--rk-muted); }
+</style>
+<style>body { margin: 0; min-height: 100vh; display:grid; place-items:center; padding:24px; box-sizing:border-box; font: 15px/1.5 system-ui,sans-serif; background:var(--rk-background); color:var(--rk-text); }</style>
+</head>
+<body>
+<div class="rk-accordion">
+  <details open>
+    <summary>Do I need a framework?</summary>
+    <p>No. Everything is built with native web technologies.</p>
+  </details>
+  <details>
+    <summary>Can I customize components?</summary>
+    <p>Yes. Change the CSS tokens or edit the styles directly.</p>
+  </details>
+</div>
+
+
+</body>
+</html>

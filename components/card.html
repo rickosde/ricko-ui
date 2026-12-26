@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card — Ricko UI</title>
+<style>
+/* Optional theme tokens: adapt these to your project. */
+:root {
+  color-scheme: light;
+  --rk-background: #fff;
+  --rk-text: #202823;
+  --rk-muted: #647069;
+  --rk-border: #dce3dd;
+  --rk-surface: #f3f6f3;
+  --rk-accent: #14644e;
+  --rk-on-accent: #fff;
+  --rk-soft: #eaf5ee;
+  --rk-success: #14644e;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --rk-background: #1b211e;
+  --rk-text: #e9eee9;
+  --rk-muted: #a4b0a7;
+  --rk-border: #3a483e;
+  --rk-surface: #252d28;
+  --rk-accent: #82d6ad;
+  --rk-on-accent: #10251a;
+  --rk-soft: #203c2e;
+  --rk-success: #82d6ad;
+}
+
+.rk-card { width:min(300px,100%); box-sizing:border-box; border:1px solid var(--rk-border); border-radius:9px; background:var(--rk-background); color:var(--rk-text); padding:20px; font:14px/1.6 system-ui,sans-serif; }
+.rk-card-eyebrow { font-size:11px; font-weight:700; letter-spacing:.09em; color:var(--rk-muted); }
+.rk-card h3 { font-size:19px; margin:8px 0 4px; }
+.rk-card p { margin:0; color:var(--rk-muted); }
+.rk-card-footer { display:flex; justify-content:space-between; margin-top:17px; padding-top:13px; border-top:1px solid var(--rk-border); color:var(--rk-muted); font-size:12px; }
+</style>
+<style>body { margin: 0; min-height: 100vh; display:grid; place-items:center; padding:24px; box-sizing:border-box; font: 15px/1.5 system-ui,sans-serif; background:var(--rk-background); color:var(--rk-text); }</style>
+</head>
+<body>
+<article class="rk-card">
+  <span class="rk-card-eyebrow">PROJECT</span>
+  <h3>Website redesign</h3>
+  <p>Update the landing page and improve the mobile experience.</p>
+  <div class="rk-card-footer">Last updated today <span>↗</span></div>
+</article>
+
+
+</body>
+</html>
