@@ -12,6 +12,11 @@ A collection of dependency-free, copy-ready UI components built with vanilla HTM
 - Light and dark themes, responsive layout and keyboard navigation.
 - No build step, frameworks, external fonts or runtime dependencies.
 
+## Starter template and examples
+
+- [Starter template](https://rickosde.github.io/ricko-ui/#starter): download the three-file starter project or copy each source file.
+- [Project workspace](https://rickosde.github.io/ricko-ui/#workspace-example): all 15 components connected in one interactive, locally stored project manager.
+
 ## Use a component
 
 Open the documentation and copy the HTML, CSS and JavaScript (if required).
@@ -49,6 +54,16 @@ assets/
   favicon.svg
 components/
   <component>.html
+starter/
+  index.html
+  style.css
+  script.js
+  Ricko-UI-Starter.zip
+examples/
+  index.html
+  style.css
+  script.js
+  Ricko-UI-Workspace.zip
 ```
 
 The documentation previews and source tabs use the same component definitions in `assets/components.js`. Standalone examples include their HTML, CSS and JavaScript inline for easy viewing and reuse.
