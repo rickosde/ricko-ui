@@ -88,17 +88,32 @@ function theming() {
   '<section id="dark-mode"><h2>Dark mode</h2><p class="section-copy">Set the data-theme attribute on the document element to activate dark mode.</p>'+codeBlock('JavaScript','document.documentElement.dataset.theme = "dark";\n\n// Return to light mode:\ndocument.documentElement.dataset.theme = "light";')+'</section>'+
   '<section id="accessibility"><h2>Accessibility</h2><p class="section-copy">When changing colors, check text contrast and keep visible focus indicators. Test interactive components with keyboard navigation and a screen reader in your own application.</p></section>';
 }
+let starterMode = 'static';
+const npmStarterFiles = {"package.json": "{\n  \"name\": \"ricko-ui-starter\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"engines\": { \"node\": \">=22\" },\n  \"scripts\": {\n    \"dev\": \"node tools.mjs dev\",\n    \"start\": \"node tools.mjs dev\",\n    \"build\": \"node tools.mjs build\",\n    \"preview\": \"node tools.mjs preview\"\n  }\n}\n", "tools.mjs": "import http from 'node:http';\nimport path from 'node:path';\nimport { fileURLToPath } from 'node:url';\nimport { createReadStream } from 'node:fs';\nimport { copyFile, mkdir, readdir, realpath, rm, stat } from 'node:fs/promises';\n\nconst root = path.dirname(fileURLToPath(import.meta.url));\nconst dist = path.join(root, 'dist');\nconst mime = {\n  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',\n  '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',\n  '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml',\n  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',\n  '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif',\n  '.ico': 'image/x-icon', '.woff': 'font/woff', '.woff2': 'font/woff2',\n  '.txt': 'text/plain; charset=utf-8', '.mp4': 'video/mp4',\n  '.webm': 'video/webm', '.mp3': 'audio/mpeg', '.pdf': 'application/pdf'\n};\n\nconst ignored = new Set(['dist', 'node_modules', 'tools.mjs', 'package.json', 'package-lock.json']);\nconst allowed = relative => relative.split(path.sep).every(part => !part.startsWith('.') && !ignored.has(part));\nconst webFile = relative => allowed(relative) && Object.hasOwn(mime, path.extname(relative).toLowerCase());\n\nasync function copyWebFiles(source, target, prefix = '') {\n  await mkdir(target, { recursive: true });\n  for (const entry of await readdir(source, { withFileTypes: true })) {\n    const relative = path.join(prefix, entry.name);\n    if (!allowed(relative)) continue;\n    const from = path.join(source, entry.name);\n    const to = path.join(target, entry.name);\n    if (entry.isDirectory()) await copyWebFiles(from, to, relative);\n    else if (entry.isFile() && webFile(relative)) await copyFile(from, to);\n  }\n}\n\nasync function serve(directory, port) {\n  const base = await realpath(directory);\n  const server = http.createServer(async (req, res) => {\n    try {\n      if (!['GET', 'HEAD'].includes(req.method)) {\n        res.writeHead(405, { Allow: 'GET, HEAD' }).end();\n        return;\n      }\n      const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);\n      const relative = pathname.replace(/^\\/+/, '');\n      const requested = path.resolve(base, relative || 'index.html');\n      let file = await realpath(requested);\n      if (file !== base && !file.startsWith(base + path.sep)) throw new Error('Invalid path');\n      if ((await stat(file)).isDirectory()) file = await realpath(path.join(file, 'index.html'));\n      const local = path.relative(base, file);\n      if (!file.startsWith(base + path.sep) || !webFile(local)) throw new Error('Invalid file');\n      const info = await stat(file);\n      if (!info.isFile()) throw new Error('Not a file');\n      res.writeHead(200, {\n        'Content-Type': mime[path.extname(file).toLowerCase()],\n        'Content-Length': info.size,\n        'Cache-Control': 'no-store',\n        'X-Content-Type-Options': 'nosniff'\n      });\n      if (req.method === 'HEAD') res.end();\n      else createReadStream(file).on('error', () => res.destroy()).pipe(res);\n    } catch {\n      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found');\n    }\n  });\n  server.listen(port, '127.0.0.1', () => console.log('Ricko UI: http://127.0.0.1:' + port));\n}\n\nconst command = process.argv[2] || 'dev';\nif (command === 'build') {\n  await rm(dist, { recursive: true, force: true });\n  await copyWebFiles(root, dist);\n  await stat(path.join(dist, 'index.html'));\n  console.log('Built static website in dist/');\n} else if (command === 'dev' || command === 'preview') {\n  const port = Number(process.env.PORT || (command === 'preview' ? 4173 : 5173));\n  await serve(command === 'preview' ? dist : root, port);\n} else {\n  console.error('Use npm run dev, npm run build or npm run preview.');\n  process.exitCode = 1;\n}\n"};
 function starterPage() {
+  const npm = starterMode === 'npm';
   const descriptions = {
     'index.html': 'The main page, connected to the stylesheet and deferred JavaScript. Includes the site header, main content and footer.',
     'style.css': 'A responsive foundation with theme tokens, a CSS reset, button styles and light and dark mode.',
-    'script.js': 'A small theme controller with saved preferences. Add your own JavaScript below it.'
+    'script.js': 'A small theme controller with saved preferences. Add your own JavaScript below it.',
+    'package.json': 'npm scripts for development, building and previewing the static site. No external dependencies.',
+    'tools.mjs': 'A local development server and static build tool using only built-in Node.js modules.'
   };
-  return '<h1 class="component-title">Starter template</h1><p class="lead">Start with three files and build your next website without a framework. The starter includes the Ricko UI theme variables, responsive layout and a working theme toggle.</p>'+
-    '<div class="hero-actions"><a class="primary" href="starter/Ricko-UI-Starter.zip" download>Download ZIP '+icon('arrow')+'</a><a class="secondary" href="starter/index.html" target="_blank" rel="noopener">Live preview '+icon('external')+'</a></div>'+
-    '<section id="structure"><h2>Project structure</h2><p class="section-copy">Extract the archive into a new folder. Open index.html in your browser and start editing.</p>'+codeBlock('Project files','my-project/\n├── index.html\n├── style.css\n└── script.js')+'</section>'+
-    Object.keys(starterFiles).map(name=>'<section id="'+name.replace('.','-')+'"><div class="file-title"><h2>'+esc(name)+'</h2><a class="secondary small-download" href="starter/'+name+'" download>Download '+icon('arrow')+'</a></div><p class="section-copy">'+esc(descriptions[name])+'</p>'+codeBlock(name,starterFiles[name])+'</section>').join('')+
-    '<div class="callout">The starter has no dependencies. Add any component by copying its HTML and CSS, plus its JavaScript if it requires behavior.</div>';
+  const files = npm ? {...starterFiles, ...npmStarterFiles} : starterFiles;
+  const archive = npm ? 'Ricko-UI-Starter-NPM.zip' : 'Ricko-UI-Starter.zip';
+  const structure = npm
+    ? 'my-project/\n├── index.html\n├── style.css\n├── script.js\n├── package.json\n├── tools.mjs\n├── README.md\n└── .gitignore'
+    : 'my-project/\n├── index.html\n├── style.css\n└── script.js';
+  return '<h1 class="component-title">Starter template</h1><p class="lead">Start your next website with Ricko UI. Choose a simple browser-ready project or a Node.js / npm workflow. Both include the same responsive layout and working theme toggle.</p>'+
+    '<div class="starter-modes" role="group" aria-label="Starter template mode">'+
+      '<button type="button" class="starter-mode" data-starter-mode="static" aria-pressed="'+(!npm)+'"><strong>HTML / CSS / JS</strong><span>No Node.js required</span></button>'+
+      '<button type="button" class="starter-mode" data-starter-mode="npm" aria-pressed="'+npm+'"><strong>Node.js / npm</strong><span>Development server and build</span></button>'+
+    '</div>'+
+    '<div class="hero-actions"><a class="primary" href="starter/'+archive+'" download>Download ZIP '+icon('arrow')+'</a><a class="secondary" href="starter/index.html" target="_blank" rel="noopener">Live preview '+icon('external')+'</a></div>'+
+    '<section id="structure"><h2>Project structure</h2><p class="section-copy">'+(npm?'Extract the archive into a new folder. Node.js 22 or newer is required.':'Extract the archive into a new folder. Open index.html in your browser and start editing.')+'</p>'+codeBlock('Project files',structure)+'</section>'+
+    (npm?'<section id="npm-setup"><h2>Run locally</h2><p class="section-copy">Open a terminal in your project folder. Install and start the development server, then visit <a href="http://127.0.0.1:5173" target="_blank" rel="noopener">http://127.0.0.1:5173</a>. Refresh after making changes.</p>'+codeBlock('Terminal','npm install\nnpm run dev')+'<h3>Build and preview</h3><p class="section-copy">Create the static dist folder and preview it at http://127.0.0.1:4173. Deploy the contents of dist to GitHub Pages.</p>'+codeBlock('Terminal','npm run build\nnpm run preview')+'</section>':'')+
+    Object.keys(files).map(name=>'<section id="'+name.replace('.','-')+'"><div class="file-title"><h2>'+esc(name)+'</h2><a class="secondary small-download" href="starter/'+name+'" download>Download '+icon('arrow')+'</a></div><p class="section-copy">'+esc(descriptions[name])+'</p>'+codeBlock(name,files[name])+'</section>').join('')+
+    '<div class="callout">'+(npm?'The npm starter uses Node.js built-in modules only. No packages or frameworks are required.':'The starter has no dependencies. Open the HTML file directly in your browser.')+' Add any component by copying its HTML and CSS, plus its JavaScript if it requires behavior.</div>';
 }
 function workspaceExamplePage() {
   return '<h1 class="component-title">Project workspace</h1><p class="lead">A practical example of all 15 Ricko UI components working together. Create projects, update their status, filter the table and customize the workspace.</p>'+
@@ -135,7 +150,7 @@ function drawTab(tab) {
     const wrap=document.createElement('div');wrap.className='code-wrap';wrap.append(pre);pane.replaceChildren(wrap);
   }
 }
-function render() {
+function render(keepScroll = false) {
   const id=location.hash.slice(1).split('/')[0]||'introduction';
   const page=pages.find(p=>p.id===id)||pages[0];
   current=page.id; selectedTab='preview';
@@ -151,8 +166,10 @@ function render() {
   if(page.id==='introduction') $('#home-demo-form').addEventListener('submit',e=>{e.preventDefault();$('#home-demo-status').textContent='Demo only — invitation not sent.';});
   setMenu(false);
   const anchor=location.hash.slice(1).split('/')[1];
-  if(anchor&&document.getElementById(anchor)) document.getElementById(anchor).scrollIntoView();
-  else window.scrollTo(0,0);
+  if(!keepScroll){
+    if(anchor&&document.getElementById(anchor)) document.getElementById(anchor).scrollIntoView();
+    else window.scrollTo(0,0);
+  }
 }
 function setMenu(open) {
   $('#sidebar').classList.toggle('open',open);
@@ -169,6 +186,15 @@ async function copyText(value,button) {
   setTimeout(()=>{if(button.isConnected)button.innerHTML=old;},1300);
 }
 main.addEventListener('click',e=>{
+  const mode=e.target.closest('[data-starter-mode]');
+  if(mode && current==='starter' && ['static','npm'].includes(mode.dataset.starterMode)){
+    if(starterMode!==mode.dataset.starterMode){
+      starterMode=mode.dataset.starterMode;
+      render(true);
+      main.querySelector('[data-starter-mode="'+starterMode+'"]').focus({preventScroll:true});
+    }
+    return;
+  }
   const tab=e.target.closest('[data-tab]');if(tab)drawTab(tab.dataset.tab);
   const code=e.target.closest('[data-copy-id]');if(code)copyText(document.getElementById(code.dataset.copyId).textContent,code);
   const copy=e.target.closest('#copy-code');if(copy){const c=components.find(c=>c.id===current);if(c&&c[selectedTab])copyText(c[selectedTab],copy);}
