@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,33 +9,33 @@
 :root {
   color-scheme: light;
   --rk-background: #fff;
-  --rk-text: #202823;
-  --rk-muted: #647069;
-  --rk-border: #dce3dd;
-  --rk-surface: #f3f6f3;
-  --rk-accent: #14644e;
+  --rk-text: #22231f;
+  --rk-muted: #62645c;
+  --rk-border: #dcded5;
+  --rk-surface: #f4f4ef;
+  --rk-accent: #435b15;
   --rk-on-accent: #fff;
-  --rk-soft: #eaf5ee;
-  --rk-success: #14644e;
+  --rk-soft: #eaf0d9;
+  --rk-success: #435b15;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --rk-background: #1b211e;
-  --rk-text: #e9eee9;
-  --rk-muted: #a4b0a7;
-  --rk-border: #3a483e;
-  --rk-surface: #252d28;
-  --rk-accent: #82d6ad;
-  --rk-on-accent: #10251a;
-  --rk-soft: #203c2e;
-  --rk-success: #82d6ad;
+  --rk-background: #191a20;
+  --rk-text: #f7f5ed;
+  --rk-muted: #a9a9a8;
+  --rk-border: #39393d;
+  --rk-surface: #25262c;
+  --rk-accent: #d8fa69;
+  --rk-on-accent: #14151a;
+  --rk-soft: #2c3220;
+  --rk-success: #d8fa69;
 }
 
 .rk-switch { display:inline-flex; align-items:center; gap:10px; cursor:pointer; font:14px/1.5 system-ui,sans-serif; color:var(--rk-text); position:relative; }
 .rk-switch input { position:absolute; width:42px; height:24px; margin:0; opacity:0; cursor:pointer; }
 .rk-switch-track { width:42px; height:24px; border-radius:20px; background:#84918a; position:relative; pointer-events:none; transition:background .18s; }
 .rk-switch-track::after { content:""; position:absolute; width:18px; height:18px; left:3px; top:3px; background:#fff; border-radius:50%; transition:transform .18s; }
-.rk-switch input:checked + .rk-switch-track { background:#14644e; }
+.rk-switch input:checked + .rk-switch-track { background:#435b15; }
 .rk-switch input:checked + .rk-switch-track::after { transform:translateX(18px); }
 .rk-switch input:focus-visible + .rk-switch-track { outline:2px solid var(--rk-accent); outline-offset:3px; }
 @media(prefers-reduced-motion:reduce) { .rk-switch-track,.rk-switch-track::after { transition:none; } }
@@ -52,3 +52,4 @@
 
 </body>
 </html>
+
