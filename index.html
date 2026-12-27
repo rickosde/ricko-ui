@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Copy-ready interface components built with native HTML, CSS and JavaScript.">
   <title>Ricko UI — Vanilla web components</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('ricko-ui-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('ricko-ui-theme')||'dark'}catch(e){}</script>
   <link rel="stylesheet" href="assets/docs.css">
   <script defer src="assets/components.js"></script>
   <script defer src="assets/docs.js"></script>
@@ -19,7 +19,7 @@
       <a class="brand" href="#introduction"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>ricko<span class="brand-ui">ui</span></span></a>
       <span class="top-separator"></span>
       <a class="top-link" href="#introduction">Documentation</a>
-      <a class="top-link" href="#components">Components</a>
+      <a class="top-link" href="#components">Components</a><a class="top-link" href="https://rickodevelopment.dk/">Ricko Development ↗</a>
       <div class="top-actions">
         <button id="search-open" class="search-trigger"><span id="search-icon"></span><span>Search documentation</span><kbd>Ctrl K</kbd></button>
         <a class="icon-button" href="https://github.com/rickosde/ricko-ui" target="_blank" rel="noopener noreferrer" aria-label="Ricko UI on GitHub" id="github-icon"></a>
@@ -41,3 +41,4 @@
   <div id="announcement" role="status" class="sr-only"></div>
 </body>
 </html>
+
