@@ -7,7 +7,7 @@ const initial = [
   { id: 'ui-kit', name: 'Component library', priority: 'Low', done: false }
 ];
 const key = 'ricko-ui-workspace-example';
-let state = { projects: initial.map(p => ({ ...p })), theme: 'light', notifications: true, compact: false };
+let state = { projects: initial.map(p => ({ ...p })), theme: 'dark', notifications: true, compact: false };
 try {
   const saved = JSON.parse(localStorage.getItem(key));
   if (saved && Array.isArray(saved.projects)) state = { ...state, ...saved };
@@ -191,7 +191,7 @@ panel.addEventListener('click', event => {
     update('Visible projects completed');
   } else {
     confirmAction('Reset demo?', 'Restore the original three projects and preferences?', 'Reset', () => {
-      state = { projects: initial.map(p => ({ ...p })), theme:'light', notifications:true, compact:false };
+      state = { projects: initial.map(p => ({ ...p })), theme: 'dark', notifications:true, compact:false };
       $('#query').value = '';
       $('#priority').value = 'all';
       setTab(tabs[0]);
@@ -201,3 +201,4 @@ panel.addEventListener('click', event => {
 });
 $('.rk-toast button').addEventListener('click', () => { clearTimeout(toastTimer); $('.rk-toast').hidden = true; });
 render();
+
