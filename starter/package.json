@@ -1,0 +1,12 @@
+{
+  "name": "ricko-ui-starter",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node tools.mjs dev",
+    "start": "node tools.mjs dev",
+    "build": "node tools.mjs build",
+    "preview": "node tools.mjs preview"
+  }
+}
