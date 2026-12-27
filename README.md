@@ -14,7 +14,7 @@ A collection of dependency-free, copy-ready UI components built with vanilla HTM
 
 ## Starter template and examples
 
-- [Starter template](https://rickosde.github.io/ricko-ui/#starter): download the three-file starter project or copy each source file.
+- [Starter template](https://rickosde.github.io/ricko-ui/#starter): choose the three-file browser starter or the dependency-free Node.js / npm starter with development server, build and preview commands.
 - [Project workspace](https://rickosde.github.io/ricko-ui/#workspace-example): all 15 components connected in one interactive, locally stored project manager.
 
 ## Use a component
@@ -59,6 +59,10 @@ starter/
   style.css
   script.js
   Ricko-UI-Starter.zip
+  Ricko-UI-Starter-NPM.zip
+  package.json
+  tools.mjs
+  README-npm.md
 examples/
   index.html
   style.css
