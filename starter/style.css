@@ -1,29 +1,29 @@
 :root {
   color-scheme: light;
   --rk-background: #fff;
-  --rk-text: #202823;
-  --rk-muted: #647069;
-  --rk-border: #dce3dd;
-  --rk-surface: #f3f6f3;
-  --rk-accent: #14644e;
+  --rk-text: #22231f;
+  --rk-muted: #62645c;
+  --rk-border: #dcded5;
+  --rk-surface: #f4f4ef;
+  --rk-accent: #435b15;
   --rk-on-accent: #fff;
-  --rk-soft: #eaf5ee;
-  --rk-success: #14644e;
-  font-family: system-ui, sans-serif;
+  --rk-soft: #eaf0d9;
+  --rk-success: #435b15;
+  font-family: Arial, Helvetica, sans-serif;
   line-height: 1.6;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --rk-background: #1b211e;
-  --rk-text: #e9eee9;
-  --rk-muted: #a4b0a7;
-  --rk-border: #3a483e;
-  --rk-surface: #252d28;
-  --rk-accent: #82d6ad;
-  --rk-on-accent: #10251a;
-  --rk-soft: #203c2e;
-  --rk-success: #82d6ad;
+  --rk-background: #191a20;
+  --rk-text: #f7f5ed;
+  --rk-muted: #a9a9a8;
+  --rk-border: #39393d;
+  --rk-surface: #25262c;
+  --rk-accent: #d8fa69;
+  --rk-on-accent: #14151a;
+  --rk-soft: #2c3220;
+  --rk-success: #d8fa69;
 }
 
 *, *::before, *::after {
@@ -68,3 +68,4 @@ button { cursor: pointer; }
 .button-outline { background: transparent; color: var(--rk-text); border-color: var(--rk-border); }
 .button:hover { filter: brightness(.9); }
 .site-footer { border-top: 1px solid var(--rk-border); color: var(--rk-muted); font-size: 13px; }
+

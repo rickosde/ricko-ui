@@ -14,7 +14,7 @@ try {
 
 setTheme(savedTheme === 'dark' || savedTheme === 'light'
   ? savedTheme
-  : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  : 'dark');
 
 themeToggle.addEventListener('click', () => {
   const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -23,3 +23,4 @@ themeToggle.addEventListener('click', () => {
     localStorage.setItem('ricko-starter-theme', next);
   } catch {}
 });
+
